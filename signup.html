@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up Form</title>
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+    
+    <div class="container">  
+        <div class="form-container">
+            <div class="form-blob">
+                <img src="assets/blob.svg" alt="Form Blob" class="blob-image blob-image--1">
+                <img src="assets/blob.svg" alt="Form Blob" class="blob-image blob-image--2">
+                <img src="assets/blob.svg" alt="Form Blob" class="blob-image blob-image--3">
+            </div>
+
+            <div class="form-header">
+                <p>Please enter your details <br> to create an account</p>
+                <h1>Create Account</h1>
+            </div>
+
+            <form class="form-box" action="https://naveed8590.app.n8n.cloud/webhook-test/57ef43e1-c212-49f9-b882-d7d821143521" method="POST">
+                <div class="input-group">
+                    <input type="text" id="fullname" name="fullname" class="input-field" placeholder=" " required>
+                    <label for="fullname" class="floating-label">Full name</label>
+                </div>
+
+                <div class="input-group">
+                    <input type="email" id="email" name="email" class="input-field" placeholder=" " required>
+                    <label for="email" class="floating-label">Email address</label>
+                </div>
+
+                <div class="input-group">
+                    <input type="tel" id="phone" name="phone" class="input-field" placeholder=" " required pattern="[0-9]{10,14}">
+                    <label for="phone" class="floating-label">Phone number</label>
+                </div>
+                
+                <div class="input-group">
+                    <input type="password" id="password" name="password" class="input-field password-field" placeholder=" " required>
+                    <label for="password" class="floating-label">Password</label>
+                    <div class="eye-icon" onclick="togglePassword()">
+                        <svg xmlns="http://w3.org" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-eye"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
+                    </div>
+                </div>
+                
+                <div class="input-group checkbox-group">
+                    <div class="remember-me">
+                        <input type="checkbox" id="terms-checkbox" name="terms" class="checkbox-field" required>
+                        <label for="terms-checkbox">I agree to the Terms & Conditions</label>
+                    </div>
+                </div>
+                
+                <button type="submit" class="form-btn form-btn--submit">Sign Up</button>
+            </form>
+            
+            <div class="form-divider">
+                <p>Or</p>
+            </div>
+            
+            <div class="form-bottom">
+                <div class="form-socials">
+                    <button type="button" class="form-btn form-btn--social">
+                        <img src="assets/google.svg" alt="Google" class="btn-icon">
+                    </button>
+                    <button type="button" class="form-btn form-btn--social">
+                        <img src="assets/facebook.svg" alt="Facebook" class="btn-icon">
+                    </button>
+                    <button type="button" class="form-btn form-btn--social">
+                        <img src="assets/apple.svg" alt="Apple" class="btn-icon">
+                    </button>
+                </div>
+                <p>Already have an account? <a href="index.html" class="form-link">Sign in</a></p>
+
+                <!-- Loading Layer Structure -->
+                <div id="loading-layer" style="display: none;">
+                     <div class="spinner"></div>
+                     <p>Processing your details...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function togglePassword() {
+            const passwordInput = document.getElementById("password");
+            const eyeIcon = document.querySelector(".eye-icon");
+            
+            if (passwordInput.type === "password") {
+                passwordInput.type = "text";
+                eyeIcon.innerHTML = `<svg xmlns="http://w3.org" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-eye-off"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/></svg>`;
+            } else {
+                passwordInput.type = "password";
+                eyeIcon.innerHTML = `<svg xmlns="http://w3.org" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-eye"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>`;
+            }
+        }
+
+        const form = document.querySelector(".form-box");
+const loadingLayer = document.getElementById("loading-layer");
+
+form.addEventListener("submit", function() {
+    // Jaise hi button click hoga, loading screen screen par aa jayegi
+    loadingLayer.style.display = "flex";
+});
+
+function togglePassword() {
+    const passwordInput = document.getElementById("password");
+    const eyeIcon = document.querySelector(".eye-icon");
+    
+    if (passwordInput.type === "password") {
+        passwordInput.type = "text";
+        eyeIcon.innerHTML = `<svg xmlns="http://w3.org" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-eye-off"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/></svg>`;
+    } else {
+        passwordInput.type = "password";
+        eyeIcon.innerHTML = `<svg xmlns="http://w3.org" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-eye"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>`;
+    }
+}
+// URL check karne ke liye ki data submit hua ya nahi
+const urlParams = new URLSearchParams(window.location.search);
+if (urlParams.get('status') === 'success') {
+    alert("Success! Your details have been submitted and form is now cleaned.");
+    // URL ko wapas saaf karne ke liye taaki baar baar alert na aaye
+    window.history.replaceState({}, document.title, window.location.pathname);
+}
+
+    </script>
+         
+</body>
+</html>
